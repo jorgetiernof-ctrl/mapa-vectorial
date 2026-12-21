@@ -41,7 +41,7 @@ const ns='http://www.w3.org/2000/svg', svg=document.getElementById('map');
 const root=document.getElementById('features'), labelRoot=document.getElementById('labels');
 const initial={x:0,y:0,w:1040,h:730};let view={...initial};
 const xmin=531362.8041833979,ymax=4705390.985787587,unit=960/(538460.1131000005-xmin);
-const top=(730-(ymax-4700505.274400026)*unit)/2;
+const offsetY=(730-(ymax-4700505.274400026)*unit)/2;
 function el(tag,attrs={}){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
 const groups=[],townLabels=[];
 for(const layer of data){
@@ -97,7 +97,7 @@ window.addEventListener('pointermove',e=>{
 window.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>{moved=false},0)});
 window.addEventListener('pointercancel',()=>{drag=null;moved=false});
 svg.addEventListener('pointermove',e=>{
- const p=point(e.clientX,e.clientY),x=xmin+(p.x-40)/unit,y=ymax-(p.y-top)/unit;
+ const p=point(e.clientX,e.clientY),x=xmin+(p.x-40)/unit,y=ymax-(p.y-offsetY)/unit;
  document.getElementById('coords').textContent='UTM '+Math.round(x)+' E · '+Math.round(y)+' N';
 });
 svg.addEventListener('keydown',e=>{
